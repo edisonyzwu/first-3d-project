@@ -1,14 +1,14 @@
-import './css/style.css'
 // imort three.js
-import * as THREE from 'three'
+import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
 
 // create scene
 const scene = new THREE.Scene()
 
 // create camera
 const camera = new THREE.PerspectiveCamera(
+//这四个参数定义了一个 "视椎(frustum)"
     45, // fov 视角
-    window.innerWidth / window.innerHeight, // aspect 狂傲比例
+    window.innerWidth / window.innerHeight, // aspect 画布宽高比例
     0.1, // near 近平面
     1000 // far 远平面
 )
@@ -19,7 +19,10 @@ renderer.setSize(window.innerWidth, window.innerHeight)
 document.body.appendChild(renderer.domElement)
 
 // 创建几何体
-const geometry = new THREE.BoxGeometry(1, 1, 1);
+const boxWidth = 1;
+const boxHeight = 1;
+const boxDepth = 1;
+const geometry = new THREE.BoxGeometry(boxWidth, boxHeight, boxDepth);
 // 创建材质
 const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 }); 
 // 创建网格
